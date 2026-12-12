@@ -1,0 +1,9 @@
+.DS_Store
+
+# Scripts that make the images and sound. The website doesn't use them.
+tools/
+
+# Artwork and sound the website doesn't use: the Illustrator original, and files for the games.
+assets/img/lorekai/lorekai_emblem.svg
+assets/img/lorekai/lorekai_emblem_strokes.txt
+assets/img/lorekai/lorekai_sound.wav

@@ -1,0 +1,406 @@
+/*
+  CSS REFRESHER
+
+  selector {
+      property: value;
+  }
+
+  element    h1 { }          every <h1>
+  class      .card { }       every class="card"   (use these most)
+  id         #about { }      the one id="about"
+  descendant .nav a { }      every <a> inside class="nav"
+  state      a:hover { }     an <a> while the mouse is over it
+
+  If two rules conflict, the more specific one wins (id > class > element).
+  If they tie, the later one wins.
+
+  var(--name) reads a value defined in tokens.css.
+*/
+
+
+/* ---------- 1. Reset: remove browser defaults ---------- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box; /* width includes padding and border */
+    margin: 0;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* ---------- 2. Elements: site-wide defaults ---------- */
+
+html {
+    scroll-behavior: smooth; /* glide to #links instead of jumping */
+}
+
+body {
+    background: var(--night);
+    color: var(--color-text); /* text styles are inherited by children */
+    font-family: var(--font-sans);
+    font-size: var(--text-lg);
+    line-height: var(--lh-normal);
+}
+
+h1,
+h2 {
+    font-family: var(--font-pixel);
+    font-weight: 400;
+    line-height: 0.95;
+    text-wrap: balance; /* avoids one lonely word on the last line */
+}
+
+h1 {
+    font-size: var(--text-hero);
+}
+
+h2 {
+    font-size: var(--text-title);
+}
+
+a {
+    color: inherit;
+}
+
+/* Visible outline for keyboard users */
+a:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 4px;
+}
+
+
+/* ---------- 3. Shared pieces ---------- */
+
+/* Centers content and caps its width */
+.container {
+    width: 100%;
+    max-width: calc(var(--container) + 48px);
+    margin: 0 auto;  /* 0 top/bottom, auto left/right */
+    padding: 0 24px; /* 0 top/bottom, 24px left/right */
+}
+
+/* Keeps enlarged pixel art crisp instead of blurry */
+.pixel {
+    image-rendering: pixelated;
+}
+
+
+/* ---------- 4. Header ---------- */
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;                /* links drop to a second row on phones */
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px 32px;                  /* between rows, between columns */
+    padding-top: 20px;
+    padding-bottom: 12px;
+}
+
+.nav a {
+    padding: 8px 0;
+    font-size: var(--text-md);
+    text-decoration: none;
+}
+
+.nav a:hover {
+    color: var(--gold);
+}
+
+.nav .logo {
+    font-family: var(--font-pixel);
+    font-size: 32px;
+    line-height: 1;
+}
+
+.nav-links {
+    display: flex;
+    gap: 24px;
+}
+
+
+/* ---------- 5. Hero: the street at night ---------- */
+
+/* Several backgrounds can be stacked; the first one listed is on top */
+.hero {
+    position: relative; /* children with position: absolute are placed inside this box */
+    overflow: hidden;   /* hides the ambulance once it drives off the edge */
+    background:
+        url("../img/pixel/stars.png") 0 0 / 640px auto,
+        linear-gradient(#050b1f, #132a5e 75%, #2f4d8c);
+    image-rendering: pixelated;
+}
+
+/* Words on the left, emblem on the right */
+.hero-text {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+    padding-top: clamp(16px, 3vh, 40px);
+    padding-bottom: 32px;
+}
+
+.emblem {
+    flex: none; /* never squeezed by the words beside it */
+    width: clamp(150px, 20vw, 250px);
+}
+
+.hero-text h1 {
+    max-width: 11em; /* em = relative to this text's own size */
+}
+
+.hero-text p {
+    max-width: 34em;
+    margin-top: 16px;
+}
+
+/* The row of buildings, standing on the bottom edge */
+.street {
+    position: relative;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: flex-end;
+    background: url("../img/pixel/city.png") center bottom / calc(240 * var(--px)) auto repeat-x;
+}
+
+/* --w is the picture's own width in pixels, set in the HTML */
+.street img {
+    width: calc(var(--w) * var(--px));
+}
+
+.building {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+}
+
+.building span {
+    margin-bottom: 12px;
+    padding: 4px 10px;
+    background: var(--night);
+    color: #ffffff;
+    font-family: var(--font-pixel);
+    font-size: clamp(16px, 2.4vw, 26px);
+    line-height: 1;
+    white-space: nowrap;
+    transition: transform 0.15s;
+}
+
+.building:hover span {
+    background: var(--gold);
+    color: var(--night);
+    transform: translateY(-6px);
+}
+
+.road {
+    height: calc(26 * var(--px));
+    background: url("../img/pixel/street.png") 0 0 / calc(32 * var(--px)) 100%;
+}
+
+/* The picture holds two frames side by side. This box shows one at a time. */
+.ambulance {
+    position: absolute;
+    bottom: calc(7 * var(--px));
+    left: 0;
+    width: calc(48 * var(--px));
+    height: calc(36 * var(--px));
+    background: url("../img/pixel/ambulance.png") 0 0 / 200% 100%;
+    animation:
+        drive 16s linear -5s infinite, /* -5s: starts partway along the road */
+        siren 0.6s steps(2, jump-none) infinite;
+}
+
+@keyframes drive {
+    from { transform: translateX(-100%); }
+    to   { transform: translateX(100vw); }
+}
+
+@keyframes siren {
+    from { background-position-x: 0%; }
+    to   { background-position-x: 100%; }
+}
+
+
+/* ---------- 6. Games ---------- */
+
+/*
+  Every game uses the same layout. A theme class (.theme-cafe, .theme-rave)
+  only sets three colors, so a new game needs one new theme.
+*/
+.game {
+    background: var(--game-bg);
+    color: var(--game-text);
+    padding: clamp(56px, 8vw, 104px) 0;
+}
+
+.game h2 {
+    color: var(--game-title);
+}
+
+.theme-cafe {
+    --game-bg: #fbdcab;
+    --game-text: #4a2614;
+    --game-title: #b02a5b;
+}
+
+.theme-rave {
+    --game-bg: #a81f24;
+    --game-text: #ffffff;
+    --game-title: #ffd126;
+}
+
+.game-layout {
+    display: grid;
+    grid-template-columns: 1fr; /* one column on phones */
+    gap: 40px;
+    align-items: center;
+}
+
+.status {
+    margin-top: 12px;
+    font-weight: 600;
+}
+
+.game-text p:not(.status) {
+    max-width: 34em;
+    margin-top: 20px;
+}
+
+.features {
+    margin-top: 24px;
+    padding: 0;
+    list-style: none;
+}
+
+.features li {
+    padding: 12px 0;
+    border-top: 2px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+
+/* Cafe awning: stripes, cut into scallops along the bottom by the mask */
+.awning {
+    height: 64px;
+    background: repeating-linear-gradient(90deg, #ff6f9c 0 48px, #fff4ea 48px 96px);
+    mask:
+        linear-gradient(#000 0 0) top / 100% 40px no-repeat,
+        radial-gradient(circle at 50% 0, #000 24px, transparent 24.5px) 0 40px / 48px 24px repeat-x;
+}
+
+.theme-cafe {
+    padding-top: 0;
+}
+
+.theme-cafe .game-layout {
+    padding-top: clamp(40px, 6vw, 72px);
+}
+
+.title-screen {
+    width: min(100%, 400px);
+    margin: 0 auto;
+    border: 10px solid #4a2614;
+    border-radius: 36px;
+}
+
+.customers {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.customers img {
+    width: 18%;
+    max-width: 84px;
+}
+
+.ward {
+    width: 100%;
+    border: 6px solid #4d0a10;
+}
+
+
+/* ---------- 7. What's next, and the footer ---------- */
+
+.next {
+    background: linear-gradient(#050b1f, #132a5e);
+    padding-top: clamp(56px, 8vw, 104px);
+}
+
+.next .game-layout {
+    align-items: end;
+}
+
+.next-text {
+    padding-bottom: clamp(0px, 6vw, 80px);
+}
+
+.next-text p {
+    max-width: 32em;
+    margin-top: 20px;
+}
+
+.next-lot {
+    width: min(100%, 352px);
+    margin: 0 auto;
+}
+
+.footer {
+    padding: 28px 0;
+    background: #1e293b;
+    border-top: 12px solid #64748b; /* the sidewalk */
+    font-size: var(--text-md);
+}
+
+
+/* ---------- 8. Responsive: applies at 800px wide and up ---------- */
+
+@media (min-width: 800px) {
+    .game-layout {
+        grid-template-columns: 1fr 1fr;
+        gap: 72px;
+    }
+
+    /* Rave Alert's picture is wide, so it gets the bigger column */
+    .theme-rave .game-layout {
+        grid-template-columns: 5fr 6fr;
+    }
+}
+
+@media (max-width: 799px) {
+    .street .lamp {
+        display: none;
+    }
+}
+
+@media (max-width: 599px) {
+    /* Emblem above the words */
+    .hero-text {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 20px;
+    }
+}
+
+/* For visitors who have asked their device for less motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .ambulance {
+        left: 38%;
+        animation: none;
+    }
+
+    .building span {
+        transition: none;
+    }
+}
