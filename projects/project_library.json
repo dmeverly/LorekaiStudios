@@ -1,0 +1,53 @@
+{
+    "projects": [
+        {
+            "id": "short-stack-cafe",
+            "name": "Short Stack Cafe",
+            "status": "Puzzle game for iPhone, in playtesting",
+            "description": "Sort and stack pancakes to fill orders for hungry animal friends in this cozy little puzzle game.",
+            "features": [
+                "Over 200 levels and counting",
+                "Build combos to earn bonus tips, then spend them on handy items",
+                "Decorate your cafe and climb from Dishwasher to Pancake Legend"
+            ],
+            "theme": "theme-cafe",
+            "picture": {
+                "src": "assets/img/ssc/title-screen.jpg",
+                "width": 821,
+                "height": 1100,
+                "alt": "Short Stack Cafe title screen: a stack of pancakes with butter and syrup, and a bear peeking over the plate",
+                "class": "title-screen",
+                "side": "left"
+            },
+            "building": { "src": "assets/img/pixel/cafe.png", "width": 84, "height": 88 },
+            "characters": [
+                { "name": "Kitty", "src": "assets/img/ssc/kitty.png", "width": 240, "height": 200 },
+                { "name": "Puppy", "src": "assets/img/ssc/puppy.png", "width": 240, "height": 168 },
+                { "name": "Bunny", "src": "assets/img/ssc/bunny.png", "width": 191, "height": 240 },
+                { "name": "Squirrel", "src": "assets/img/ssc/squirrel.png", "width": 240, "height": 231 },
+                { "name": "Bear", "src": "assets/img/ssc/bear.png", "width": 240, "height": 228 }
+            ]
+        },
+        {
+            "id": "rave-alert",
+            "name": "Rave Alert",
+            "status": "Co-op for 1 to 4 players, in development",
+            "description": "The patients keep coming, the beds are full and the power is out. Manage the chaos and keep the ward running.",
+            "features": [
+                "10 hectic levels, from a quick Minute Clinic to a full Academic ER",
+                "Put out fires, reset breakers, and stamp out disease, but don't forget the paperwork!",
+                "Save lives on your own, or share the panic with up to three friends"
+            ],
+            "theme": "theme-rave",
+            "picture": {
+                "src": "assets/img/pixel/ward.png",
+                "width": 200,
+                "height": 150,
+                "alt": "Pixel art of four doctors on a hospital ward: two patients in bed, one waiting, and a doctor spraying a burning desk",
+                "class": "ward pixel",
+                "side": "right"
+            },
+            "building": { "src": "assets/img/pixel/hospital.png", "width": 104, "height": 96 }
+        }
+    ]
+}

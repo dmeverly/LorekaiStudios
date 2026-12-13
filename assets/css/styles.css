@@ -170,7 +170,7 @@ a:focus-visible {
     background: url("../img/pixel/city.png") center bottom / calc(240 * var(--px)) auto repeat-x;
 }
 
-/* --w is the picture's own width in pixels, set in the HTML */
+/* --w is the picture's own width in pixels, from project_library.json */
 .street img {
     width: calc(var(--w) * var(--px));
 }
@@ -233,7 +233,8 @@ a:focus-visible {
 
 /*
   Every game uses the same layout. A theme class (.theme-cafe, .theme-rave)
-  only sets three colors, so a new game needs one new theme.
+  only sets three colors, so a new game needs one new theme. Its words and
+  pictures are in projects/project_library.json.
 */
 .game {
     background: var(--game-bg);
@@ -269,7 +270,7 @@ a:focus-visible {
     font-weight: 600;
 }
 
-.game-text p:not(.status) {
+.description {
     max-width: 34em;
     margin-top: 20px;
 }
@@ -285,8 +286,11 @@ a:focus-visible {
     border-top: 2px solid color-mix(in srgb, currentColor 25%, transparent);
 }
 
-/* Cafe awning: stripes, cut into scallops along the bottom by the mask */
-.awning {
+/* Cafe awning: stripes, cut into scallops along the bottom by the mask.
+   ::before adds a box at the start of the section without any HTML. */
+.theme-cafe::before {
+    content: "";
+    display: block;
     height: 64px;
     background: repeating-linear-gradient(90deg, #ff6f9c 0 48px, #fff4ea 48px 96px);
     mask:
@@ -309,14 +313,14 @@ a:focus-visible {
     border-radius: 36px;
 }
 
-.customers {
+.characters {
     display: flex;
     align-items: flex-end;
     gap: 12px;
     margin-top: 28px;
 }
 
-.customers img {
+.characters img {
     width: 18%;
     max-width: 84px;
 }
@@ -324,6 +328,12 @@ a:focus-visible {
 .ward {
     width: 100%;
     border: 6px solid #4d0a10;
+}
+
+/* Shown only if the games can't be */
+.games-missing {
+    padding-top: 56px;
+    padding-bottom: 56px;
 }
 
 

@@ -23,6 +23,8 @@
     <link rel="stylesheet" href="assets/css/tokens.css">
     <link rel="stylesheet" href="assets/css/fonts.css">
     <link rel="stylesheet" href="assets/css/styles.css">
+
+    <script src="assets/js/projects.js" defer></script>
 </head>
 <body>
 
@@ -30,8 +32,7 @@
         <header class="container nav">
             <a class="logo" href="index.html">Lorekai Studios LLC</a>
             <nav class="nav-links" aria-label="Main">
-                <a href="#short-stack-cafe">Short Stack Cafe</a>
-                <a href="#rave-alert">Rave Alert</a>
+                <!-- The games' links go here -->
                 <a href="#next">Up next</a>
             </nav>
         </header>
@@ -46,18 +47,8 @@
                  alt="Lorekai Studios emblem: a crayon drawing of a house and a tree under the sun">
         </div>
 
-        <!-- To add a game: copy one <a class="building"> and give it a picture.
-             --w is the picture's width in pixels. -->
         <div class="street">
-            <a class="building" href="#short-stack-cafe">
-                <span>Short Stack Cafe</span>
-                <img class="pixel" style="--w: 84" src="assets/img/pixel/cafe.png" width="84" height="88" alt="">
-            </a>
-            <img class="pixel lamp" style="--w: 13" src="assets/img/pixel/lamp.png" width="13" height="44" alt="">
-            <a class="building" href="#rave-alert">
-                <span>Rave Alert</span>
-                <img class="pixel" style="--w: 104" src="assets/img/pixel/hospital.png" width="104" height="96" alt="">
-            </a>
+            <!-- The games' buildings go here -->
             <a class="building" href="#next">
                 <span>Up next</span>
                 <img class="pixel" style="--w: 88" src="assets/img/pixel/lot.png" width="88" height="96" alt="">
@@ -69,49 +60,10 @@
 
     <main>
 
-        <!-- To add a game: copy a whole <section class="game">, change its id and
-             words, and give it a new theme class in styles.css. -->
-        <section class="game theme-cafe" id="short-stack-cafe">
-            <div class="awning"></div>
-            <div class="container game-layout">
-                <img class="title-screen" src="assets/img/ssc/title-screen.jpg" width="821" height="1100"
-                     alt="Short Stack Cafe title screen: a stack of pancakes with butter and syrup, and a bear peeking over the plate">
-                <div class="game-text">
-                    <h2>Short Stack Cafe</h2>
-                    <p class="status">Puzzle game for iPhone, in playtesting</p>
-                    <p>Animal customers hang up their orders, and you sort mixed-up pancakes on the griddle until every stack is a single flavor. Finished stacks go straight out to whoever ordered them.</p>
-                    <ul class="features">
-                        <li>202 shifts along a winding syrup trail</li>
-                        <li>Serve back to back to build combos and fill the tip jar</li>
-                        <li>Decorate the cafe and climb from Dishwasher to Pancake Legend</li>
-                    </ul>
-                    <div class="customers">
-                        <img src="assets/img/ssc/kitty.png" width="240" height="200" alt="Kitty">
-                        <img src="assets/img/ssc/puppy.png" width="240" height="168" alt="Puppy">
-                        <img src="assets/img/ssc/bunny.png" width="191" height="240" alt="Bunny">
-                        <img src="assets/img/ssc/squirrel.png" width="240" height="231" alt="Squirrel">
-                        <img src="assets/img/ssc/bear.png" width="240" height="228" alt="Bear">
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="game theme-rave" id="rave-alert">
-            <div class="container game-layout">
-                <div class="game-text">
-                    <h2>Rave Alert</h2>
-                    <p class="status">Co-op for 1 to 4 players, in development</p>
-                    <p>Room them, diagnose, treat, chart, discharge. Easy, until the waiting room fills up, the lights go out and the front desk is on fire. Grab some friends and keep the ward running until the shift ends.</p>
-                    <ul class="features">
-                        <li>10 levels, from a Minute Clinic to an Academic ER</li>
-                        <li>Fires to put out and breakers to reset, mid-shift</li>
-                        <li>Drive your own ambulance between levels, and win it a rubber duck</li>
-                    </ul>
-                </div>
-                <img class="ward pixel" src="assets/img/pixel/ward.png" width="200" height="150"
-                     alt="Pixel art of four doctors on a hospital ward: two patients in bed, one waiting, and a doctor spraying a burning desk">
-            </div>
-        </section>
+        <!-- The games go here. Their words and pictures are in projects/project_library.json -->
+        <div id="games">
+            <noscript><p class="container games-missing">Turn on JavaScript to see our games.</p></noscript>
+        </div>
 
         <section class="next" id="next">
             <div class="container game-layout">
@@ -131,6 +83,42 @@
             <p>&copy; 2026 Lorekai Studios LLC</p>
         </div>
     </footer>
+
+
+    <!-- What each game looks like. The browser doesn't show a <template>: assets/js/projects.js copies these
+         and fills them in from projects/project_library.json. -->
+
+    <template id="menu-link"><a></a></template>
+
+    <template id="building">
+        <a class="building">
+            <span></span>
+            <img class="pixel">
+        </a>
+    </template>
+
+    <template id="lamp">
+        <img class="pixel lamp" style="--w: 13" src="assets/img/pixel/lamp.png" width="13" height="44" alt="">
+    </template>
+
+    <template id="game">
+        <section class="game">
+            <div class="container game-layout">
+                <div class="game-text">
+                    <h2></h2>
+                    <p class="status"></p>
+                    <p class="description"></p>
+                    <ul class="features"></ul>
+                    <div class="characters"></div>
+                </div>
+                <img class="picture">
+            </div>
+        </section>
+    </template>
+
+    <template id="games-missing">
+        <p class="container games-missing">Our games didn't load. Please refresh the page to try again.</p>
+    </template>
 
 </body>
 </html>
